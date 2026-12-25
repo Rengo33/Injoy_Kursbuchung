@@ -1,8 +1,6 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Instrument_Serif } from 'next/font/google'
-import { AuthProvider } from '@/components/AuthProvider'
 import { TopBar } from '@/components/TopBar'
-import { DemoToggle } from '@/components/DemoToggle'
 import './globals.css'
 
 const dmSans = DM_Sans({
@@ -25,6 +23,8 @@ export const metadata: Metadata = {
   description: 'Kurse buchen bei INJOY Wolfsburg',
 }
 
+export const viewport: Viewport = { themeColor: '#ebe3d0' }
+
 export default function RootLayout({
   children,
 }: {
@@ -33,11 +33,8 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${dmSans.variable} ${instrument.variable}`}>
       <body>
-        <AuthProvider>
-          <TopBar />
-          {children}
-          <DemoToggle />
-        </AuthProvider>
+        <TopBar />
+        {children}
       </body>
     </html>
   )

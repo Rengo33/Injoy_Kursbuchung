@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Kurs } from '@/lib/kurs-service'
 import { kategorieFuerKurs, type Kategorie } from '@/lib/kategorien'
-import { useCredits } from '@/lib/use-credits'
 import { formatDatum, parseDatum, kwNummer, monatName } from '@/lib/datum'
 import { Sidebar } from '@/components/Sidebar'
 import { FilterChips } from '@/components/FilterChips'
@@ -25,7 +24,6 @@ export default function Home() {
   const [kurse, setKurse] = useState<Kurs[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const { credits } = useCredits()
   const [kategorie, setKategorie] = useState<Kategorie>('alle')
 
   // Initial auf null — sonst hätten Server (UTC) und Client (lokale TZ)
@@ -134,16 +132,11 @@ export default function Home() {
               <small>{kw ? `Kalenderwoche ${kw}` : ''}</small>
             </div>
             <div className="day-summary">
-              <span className="chip">
-                <span className="swatch" /> <b>{tagesKurse.length}</b>&nbsp;Kurse
-              </span>
-              {tightCount > 0 && (
-                <span className="chip warn">
-                  <span className="swatch" /> <b>{tightCount}</b>&nbsp;fast voll
-                </span>
-              )}
-              {credits && !credits.freeMode && (
-                <span className="chip"><b>{credits.credits}</b>&nbsp;Credits verfügbar</span>
+              {!loading && !error && (
+                <>
+                  <span><b>{tagesKurse.length}</b> {tagesKurse.length === 1 ? 'Kurs' : 'Kurse'}</span>
+                  {tightCount > 0 && <span className="chip"><b>{tightCount}</b>&nbsp;fast voll</span>}
+                </>
               )}
             </div>
           </div>
@@ -153,9 +146,15 @@ export default function Home() {
 
         <div className="main-scroll">
           {loading ? (
-            <div className="status">
-              <div className="spinner" />
-              <p>Kurse werden geladen...</p>
+            <div className="courses" role="status" aria-label="Kurse werden geladen">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="course skeleton" aria-hidden="true">
+                  <div className="c-time"><i /></div>
+                  <div className="c-body"><i /><i /></div>
+                  <div className="c-seats"><i /></div>
+                  <div className="c-actions"><i /></div>
+                </div>
+              ))}
             </div>
           ) : error ? (
             <div className="status error"><p>Fehler: {error}</p></div>

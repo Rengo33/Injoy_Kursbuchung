@@ -41,7 +41,7 @@ export default function Datenschutz() {
       <div className="info-card">
         <h3>Cookies</h3>
         <p>
-          Wir setzen nur technisch notwendige Cookies ein — z.B. um deine ausgewählten Einstellungen
+          Wir setzen nur technisch notwendige Cookies ein, z.B. um deine ausgewählten Einstellungen
           zu speichern. Es gibt kein Tracking und keine Analyse-Cookies.
         </p>
       </div>

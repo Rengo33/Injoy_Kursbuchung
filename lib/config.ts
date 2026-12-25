@@ -14,22 +14,4 @@ export const CONFIG = {
   // Scheduler (QStash)
   QSTASH_TOKEN: process.env.QSTASH_TOKEN || '',
   SCHEDULER_SECRET: process.env.SCHEDULER_SECRET || '',
-
-  // Paid-Tier
-  FREE_MODE: process.env.FREE_MODE !== 'false',
-  FREE_MODE_CLIENT: process.env.NEXT_PUBLIC_FREE_MODE !== 'false',
-  FREE_MODE_CREDITS: 999,
-
-  // Stripe
-  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY || '',
-  STRIPE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '',
-  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || '',
-  STRIPE_PRICE_SINGLE: process.env.STRIPE_PRICE_SINGLE || '',
-  STRIPE_PRICE_BUNDLE: process.env.STRIPE_PRICE_BUNDLE || '',
-  STRIPE_PRICE_UNLIMITED: process.env.STRIPE_PRICE_UNLIMITED || '',
-
-  // Supabase
-  SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
-  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
 }

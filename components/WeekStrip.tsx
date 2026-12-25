@@ -68,7 +68,7 @@ export function WeekStrip({ selectedDatum, courseCountsByDatum, onSelect }: Prop
               <span className="week-row-dow">{DOW_KURZ[i]}</span>
               <span className="week-row-day">{d.getDate()}</span>
               <span className="week-row-meta">
-                {past ? '' : n === 0 ? '—' : `${n} Kurs${n > 1 ? 'e' : ''}`}
+                {past ? '' : n === 0 ? 'keine Kurse' : `${n} Kurs${n > 1 ? 'e' : ''}`}
               </span>
               {isToday && !selected && <span className="week-row-today">heute</span>}
             </button>

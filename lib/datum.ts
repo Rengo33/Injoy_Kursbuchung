@@ -81,3 +81,23 @@ export function nextMonthFirstLabel(): string {
   const first = new Date(d.getFullYear(), d.getMonth() + 1, 1)
   return first.toLocaleDateString('de-DE', { day: '2-digit', month: 'short' })
 }
+
+// Offset von Europe/Berlin (ms) zum Zeitpunkt `utcMs`
+function berlinOffsetMs(utcMs: number): number {
+  const p = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Berlin', hourCycle: 'h23',
+    year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', second: 'numeric',
+  }).formatToParts(new Date(utcMs))
+  const n = (t: string) => Number(p.find(x => x.type === t)!.value)
+  return Date.UTC(n('year'), n('month') - 1, n('day'), n('hour'), n('minute'), n('second')) - utcMs
+}
+
+// Die API liefert Berliner Wanduhrzeit, aber immer mit "+01:00" (auch in der Sommerzeit).
+// Daher Offset ignorieren und die Uhrzeit als Europe/Berlin interpretieren.
+export function parseBerlinWallClock(iso: string): Date {
+  const [y, mo, d, h, mi, s = 0] = iso.match(/\d+/g)!.slice(0, 6).map(Number)
+  const naive = Date.UTC(y, mo - 1, d, h, mi, s)
+  const guess = naive - berlinOffsetMs(naive)
+  return new Date(naive - berlinOffsetMs(guess))
+}

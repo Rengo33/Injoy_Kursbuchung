@@ -1,7 +1,7 @@
 'use client'
 
 import type { Kurs } from '@/lib/kurs-service'
-import { kategorieFuerKurs, KATEGORIE_LABEL } from '@/lib/kategorien'
+import { berechneTargetZeitpunkt } from '@/lib/kurs-service'
 
 interface Props {
   kurs: Kurs
@@ -23,19 +23,23 @@ export function CourseCard({ kurs, onBook }: Props) {
     : 'Belegung'
   const seatsValue = `${kurs.gebucht} / ${kurs.kapazitaet}`
 
-  const kat = kategorieFuerKurs(kurs.name)
+  // Buchungsfenster noch zu (> 24h vorher): nur Auto-Book möglich
+  const nurAuto = berechneTargetZeitpunkt(kurs.course_date) > new Date()
 
   return (
-    <div className="course">
+    // Klick irgendwo in der Zeile öffnet die Buchung; per Tastatur gehen die Buttons.
+    <div
+      className="course"
+      onClick={e => {
+        if (!(e.target as HTMLElement).closest('button')) onBook(kurs, nurAuto)
+      }}
+    >
       <div className="c-time">
         <span className="c-time-big">{kurs.uhrzeit}</span>
       </div>
 
       <div className="c-body">
-        <div className="c-title">
-          {kurs.name}
-          {kat && <span className="c-tag">{KATEGORIE_LABEL[kat]}</span>}
-        </div>
+        <div className="c-title">{kurs.name}</div>
         <div className="c-meta">
           {kurs.trainer && <span>{kurs.trainer}</span>}
           {kurs.trainer && kurs.raum && <span className="dot" />}
@@ -52,7 +56,7 @@ export function CourseCard({ kurs, onBook }: Props) {
       </div>
 
       <div className="c-actions">
-        {voll ? (
+        {nurAuto ? null : voll ? (
           <button className="btn wait" onClick={() => onBook(kurs, false)}>
             Warteliste
           </button>

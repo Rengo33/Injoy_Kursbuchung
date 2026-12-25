@@ -1,5 +1,5 @@
 import { CONFIG } from './config'
-import { formatDatum } from './datum'
+import { formatDatum, parseBerlinWallClock } from './datum'
 
 export interface Kurs {
   id: number
@@ -125,7 +125,7 @@ export interface BuchungsData {
 /**
  * Berechnet den Zielzeitpunkt für die Buchung:
  * - TEST_MODE: Nächste 2-Minuten-Marke (um mehrere gleichzeitige Anfragen zu testen)
- * - NORMAL: Kursbeginn - 1 Tag - 2 Sekunden
+ * - NORMAL: Kursbeginn - 1 Tag (Öffnung des Buchungsfensters)
  */
 export function berechneTargetZeitpunkt(courseDate: string): Date {
   const jetzt = new Date()
@@ -149,9 +149,8 @@ export function berechneTargetZeitpunkt(courseDate: string): Date {
     return new Date(targetMillis)
   }
   
-  const kursStart = new Date(courseDate)
-  // 1 Tag = 86400 Sekunden. + 2 Sekunden = 86402 Sekunden vor Beginn.
-  const targetMillis = kursStart.getTime() - (86402 * 1000)
+  const kursStart = parseBerlinWallClock(courseDate)
+  const targetMillis = kursStart.getTime() - (86400 * 1000)
   return new Date(targetMillis)
 }
 

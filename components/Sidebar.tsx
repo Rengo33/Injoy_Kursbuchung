@@ -4,7 +4,6 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { MonthCalendar } from './MonthCalendar'
 import { WeekStrip } from './WeekStrip'
-import { MemberCard } from './MemberCard'
 
 interface Props {
   viewYear: number
@@ -24,10 +23,12 @@ export function Sidebar(props: Props) {
       <div className="view-switch">
         <button
           className={view === 'woche' ? 'on' : ''}
+          aria-pressed={view === 'woche'}
           onClick={() => setView('woche')}
         >Woche</button>
         <button
           className={view === 'monat' ? 'on' : ''}
+          aria-pressed={view === 'monat'}
           onClick={() => setView('monat')}
         >Monat</button>
       </div>
@@ -49,8 +50,6 @@ export function Sidebar(props: Props) {
           onSelect={props.onSelect}
         />
       )}
-
-      <MemberCard />
 
       <div className="sidebar-foot">
         <Link href="/hilfe">Hilfe &amp; FAQ</Link>

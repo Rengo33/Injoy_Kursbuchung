@@ -16,6 +16,7 @@ export function FilterChips({ selected, onSelect }: Props) {
         <button
           key={k}
           className={`chip-filter${selected === k ? ' on' : ''}`}
+          aria-pressed={selected === k}
           onClick={() => onSelect(k)}
         >
           {KATEGORIE_LABEL[k]}
